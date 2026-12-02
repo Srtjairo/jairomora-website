@@ -435,13 +435,14 @@
     document.querySelectorAll(".nav__links a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
         var a = links[en.target.id];
-        if (a && en.isIntersecting) {
-          Object.keys(links).forEach(function (k) { links[k].classList.remove("is-active"); });
-          a.classList.add("is-active");
-        }
+        Object.keys(links).forEach(function (k) { links[k].classList.remove("is-active"); });
+        if (a) a.classList.add("is-active"); // hero has no link, so nothing is highlighted there
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
+    var hero = document.querySelector(".hero");
+    if (hero) spy.observe(hero);
     Object.keys(links).forEach(function (id) {
       var el = document.getElementById(id);
       if (el) spy.observe(el);
