@@ -1,0 +1,6 @@
+# Master copy: JAIROs WEBSITE/tickets/gh/issue-templates (edit there, then run install.py)
+blank_issues_enabled: false
+contact_links:
+  - name: Jairo's board
+    url: https://github.com/users/Srtjairo/projects/1
+    about: Everything open, across all projects.

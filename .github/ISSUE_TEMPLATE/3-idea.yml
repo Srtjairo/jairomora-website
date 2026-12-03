@@ -1,0 +1,16 @@
+# Master copy: JAIROs WEBSITE/tickets/gh/issue-templates (edit there, then run install.py)
+name: Idea
+description: A thought to keep for later, not planned yet
+labels: []
+projects: ["Srtjairo/1"]
+body:
+  - type: markdown
+    attributes:
+      value: "Website & Hub - lands on Jairo's board as an **Idea**. Claude moves it from there."
+  - type: textarea
+    id: what
+    attributes:
+      label: What & why
+      description: The idea, in a sentence or two, and why it could matter
+    validations:
+      required: true

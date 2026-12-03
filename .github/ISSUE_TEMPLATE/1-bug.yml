@@ -1,0 +1,39 @@
+# Master copy: JAIROs WEBSITE/tickets/gh/issue-templates (edit there, then run install.py)
+name: Bug
+description: Something is broken, cut off, slow or looks wrong
+labels: [bug]
+projects: ["Srtjairo/1"]
+body:
+  - type: markdown
+    attributes:
+      value: "Website & Hub - lands on Jairo's board as an **Idea**. Claude moves it from there."
+  - type: textarea
+    id: what
+    attributes:
+      label: What & why
+      description: What's wrong, and why it matters to someone using it
+    validations:
+      required: true
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Where you saw it
+      multiple: true
+      options: [Phone, Tablet, Desktop, Light mode, Dark mode]
+  - type: input
+    id: page
+    attributes:
+      label: Page or link
+      placeholder: e.g. the projects section, or a URL
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: One checkbox per line. Leave it for Claude to fill in if you're not sure.
+      value: |
+        - [ ] Fixed, and checked on phone and desktop, light and dark
+  - type: textarea
+    id: shots
+    attributes:
+      label: Screenshots
+      description: Paste or drag them in (optional).
