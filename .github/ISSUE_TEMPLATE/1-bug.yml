@@ -6,7 +6,7 @@ projects: ["Srtjairo/1"]
 body:
   - type: markdown
     attributes:
-      value: "Website & Hub - lands on Jairo's board as an **Idea**. Claude moves it from there."
+      value: "jairomora.com - lands on Jairo's board as an **Idea**. Claude moves it from there."
   - type: textarea
     id: what
     attributes:
