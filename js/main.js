@@ -242,7 +242,7 @@
     });
     var more = $("#projectsMore");
     more.setAttribute("aria-expanded", String(open));
-    more.textContent = open ? "Show fewer" : "Show all projects (" + projects.length + ")";
+    more.textContent = open ? "Show less" : "Load more";
     if (open && focusFirst) {
       var first = extras[0].querySelector(".project__main, a, button");
       if (first) first.focus({ preventScroll: true });
