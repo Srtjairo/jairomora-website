@@ -197,8 +197,10 @@
     });
   }
 
-  /* ---------- Projects (all shown at once, stacked) ---------- */
+  /* ---------- Projects (the first 3 show; "Show all projects" or the menu's Projects link shows the rest) ---------- */
   var projects = S.projects || [];
+  var PROJECTS_TOP = 3; // the first 3 in js/data.js are the top 3: reorder the list there to change them
+  var projectsOpen = false;
 
   function renderProjects() {
     $("#projectList").innerHTML = projects.map(function (p, i) {
@@ -208,7 +210,9 @@
       if (p.github) links += '<a class="btn btn--dark' + (p.deck ? "" : " project__main") + '" href="' + esc(p.github) + '"' + linkAttrs(p.github) + ">" + ICONS.github + "View on GitHub" + newTabNote(p.github) + "</a>";
       if (p.demo) links += '<a class="btn btn--ghost' + (p.github || p.deck ? "" : " project__main") + '" href="' + esc(p.demo) + '"' + linkAttrs(p.demo) + ">" + ICONS.external + "Live demo" + newTabNote(p.demo) + "</a>";
       var preview = '<img src="' + esc(p.thumbnail) + '" alt="' + esc(p.title) + ' screenshot" loading="lazy">';
-      return "<li>" +
+      // Cards past the top 3 start hidden: hidden cards load no picture (lazy) and no clip until they are shown
+      var extra = i >= PROJECTS_TOP;
+      return "<li" + (extra ? ' class="project-extra"' + (projectsOpen ? "" : " hidden") : "") + ">" +
         '<article class="card project">' +
           '<div class="project__thumb' + (p.preview === "deck" ? ' project__thumb--deck' : '') + '">' + preview +
             (p.video ? '<video class="project__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="' + esc(p.video) + '"></video>' : "") +
@@ -221,6 +225,44 @@
           "</div></article></li>";
     }).join("");
     wireProjectVideos();
+    var more = $("#projectsMore");
+    more.hidden = projects.length <= PROJECTS_TOP;
+    setProjectsOpen(projectsOpen);
+  }
+
+  // open: show every card. focusFirst: after a click on the pill, move keyboard focus to the first card it revealed.
+  function setProjectsOpen(open, focusFirst) {
+    var extras = document.querySelectorAll("#projectList .project-extra");
+    if (!extras.length) return;
+    var was = projectsOpen;
+    projectsOpen = open;
+    Array.prototype.forEach.call(extras, function (li) {
+      li.hidden = !open;
+      li.classList.toggle("is-revealed", open && !was); // fade in only when they appear, not on every render
+    });
+    var more = $("#projectsMore");
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open ? "Show fewer" : "Show all projects (" + projects.length + ")";
+    if (open && focusFirst) {
+      var first = extras[0].querySelector(".project__main, a, button");
+      if (first) first.focus({ preventScroll: true });
+    }
+  }
+
+  function bindProjects() {
+    var more = $("#projectsMore");
+    more.addEventListener("click", function () {
+      var open = !projectsOpen;
+      setProjectsOpen(open, open);
+      // Closing shortens the page under the pill: keep the pill on screen
+      if (!open) more.scrollIntoView({ block: "nearest" });
+    });
+    // The menu's Projects link, and a link to jairomora.com/#projects, open the full list
+    var navLink = document.querySelector('.nav__links a[href="#projects"]');
+    if (navLink) navLink.addEventListener("click", function () { setProjectsOpen(true); });
+    function fromHash() { if (location.hash === "#projects") setProjectsOpen(true); }
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
   }
 
   // Cards with a `video`: hovering (or keyboard focus) plays the short looping clip over the still;
@@ -456,6 +498,7 @@
   renderPosts();
   bindPosts();
   renderProjects();
+  bindProjects();
   bindDecks();
   bindTheme();
   bindScroll();

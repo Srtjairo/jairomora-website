@@ -403,9 +403,17 @@ a.card { display: block; color: inherit; text-decoration: none; }
 #showMore { margin: 8px 0 0 36px; } /* lines up with the timeline cards */
 .btn--ghost:hover { box-shadow: var(--shadow-ring-strong), 0 10px 20px -12px rgba(14, 23, 38, .25); }
 
-/* ============ Projects (all shown as cards) ============ */
-/* Desktop: four compact cards in one row (two per row on small laptops). Tablet: one per row, picture on the left. Phone: stacked. */
-.project-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* ============ Projects (top 3 as cards, the rest behind "Show all projects") ============ */
+/* Desktop: three cards in one row, so the top 3 fill it. Laptop/tablet (up to 1099px): one per row, picture on the left. Phone: stacked. */
+.project-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.projects-more { display: flex; justify-content: center; margin-top: 24px; }
+.projects-more .btn[hidden] { display: none; }
+/* Cards revealed by the pill fade up, one after another */
+.project-extra.is-revealed { animation: project-in .45s var(--ease-out) both; }
+.project-extra.is-revealed + .project-extra.is-revealed { animation-delay: .07s; }
+.project-extra.is-revealed + .project-extra.is-revealed + .project-extra.is-revealed { animation-delay: .14s; }
+@keyframes project-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .project-extra.is-revealed { animation: none; } }
 .project {
   display: flex; flex-direction: column; overflow: hidden; padding: 0;
   height: 100%; box-shadow: var(--shadow-float);
@@ -442,18 +450,9 @@ a.card { display: block; color: inherit; text-decoration: none; }
 @media (hover: hover) {
   .project:not(:hover):not(:has(:focus-visible)) .project__links .btn { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
 }
-/* Small laptops (up to 1099px): four across would squeeze the cards, so two per row there. The 900px rule below
-   takes over for tablets. No min-width, so zoomed (fractional) widths like 900.5px can't fall between the rules. */
-@media (max-width: 1099.98px) { .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Four across leaves each card ~245px wide: slightly tighter padding, title and tags so the three tags fit on one line. */
-@media (min-width: 1100px) {
-  .project__info { padding: 16px 16px 18px; gap: 9px; }
-  .project__info h3 { font-size: 1.02rem; }
-  .project__info p { font-size: .87rem; }
-  .project__info .pill { padding: 3px 8px; font-size: .72rem; }
-  .project__info .tags { gap: 5px; }
-}
-@media (max-width: 900px) {
+/* Laptops and tablets (up to 1099px): three across would squeeze the cards and two across would leave the third
+   alone, so one per row with the picture on the left. No min-width, so zoomed (fractional) widths can't fall between rules. */
+@media (max-width: 1099.98px) {
   .project-list { grid-template-columns: 1fr; gap: 16px; }
   .project { flex-direction: row; }
   .project__thumb { width: 42%; aspect-ratio: auto; min-height: 220px; }
