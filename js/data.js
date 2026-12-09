@@ -54,6 +54,15 @@ const SITE = {
   // "Achievement", "Project", "Learning", "Life"
   posts: [
     {
+      date: "2026-12-09",
+      title: "Starting Windy City Turnovers",
+      tag: "Project",
+      summary: "My brother and I started an apartment-turnover business in Chicago, and I built its website.",
+      // Facts checked 2026-12-09 against windycityturnovers.com and the business's Progress Log (site live Dec 7; the Home Repair
+      // license and insurance are not issued yet). Don't add the LLC name, the crew's names, an address or any job/review claims (#104)
+      body: "I used to do apartment turnovers for a property management company: painting, patching, cleaning and small repairs to get units ready between tenants. Now my brother and I are doing it as our own business, Windy City Turnovers.\n\nI built windycityturnovers.com myself, including an instant estimator: pick the unit size and the work it needs, and it shows a rough price range you can send in for a firm quote. Property managers see a price before they ever pick up the phone.\n\nNext up: the city's Home Repair license and insurance, then calling property managers ahead of January move-outs."
+    },
+    {
       date: "2026-11-20",
       title: "All My Reps: from Chicago to all of America",
       tag: "Project",
@@ -71,19 +80,32 @@ const SITE = {
     }
   ],
 
-  // Projects (all shown as cards). Keep each description to about 95 characters: four cards share one row on desktop.
+  // Projects: the first 3 show as cards, the rest behind "Load more" (reorder to change the top 3). Keep each description to about 95 characters: three cards share one row on desktop.
   projects: [
     {
       title: "All My Reps",
       description: "Type any US address to see who represents you, with how they voted, campaign money and contacts.",
       // Checked 2026-11-25 against allmyreps.org: any US address; 15 full states, Congress only elsewhere, so don't say "every official"
-      thumbnail: "images/projects/all-my-reps.webp?v=2", // the national start page ("Everyone who represents you...") in dark mode; the clip's first frame (bump ?v= when it changes)
+      thumbnail: "images/projects/all-my-reps.webp?v=4", // the Dec 4 redesign's start page (big All My Reps headline) in dark mode (#102); the clip's first frame (bump ?v= when it changes)
       preview: "deck", // tablet widths show the whole frame (the side panel would otherwise be cut off)
-      video: "images/projects/all-my-reps.mp4?v=2", // hover clip: national start page -> type an address -> map of Chicago with your officials -> alderperson's profile and votes, then loops
+      video: "images/projects/all-my-reps.mp4?v=4", // hover clip: start page -> type an address -> map of Chicago with your officials -> alderperson's profile and votes, then loops
       // Remake both: python tickets/research/scripts/amr_clip_capture.py, then amr_clip_build.py (ticket 131)
       tags: ["Civic data", "Maps", "JavaScript"],
       github: "",
       demo: "https://allmyreps.org"
+    },
+    {
+      title: "Windy City Turnovers",
+      description: "My apartment-turnover business in Chicago. I built the site and its instant price estimator.",
+      // Checked 2026-12-09 against windycityturnovers.com. Never claim license, insurance, jobs or reviews until they exist;
+      // never name the LLC, the crew or an address here (#104)
+      thumbnail: "images/projects/windy-city-turnovers.webp?v=1", // the home page hero; the clip's first frame (bump ?v= when it changes)
+      preview: "deck", // tablet widths show the whole frame instead of cropping the page's sides
+      video: "images/projects/windy-city-turnovers.mp4?v=1", // hover clip: home page -> Instant estimate -> whole unit -> 2 bedrooms -> Standard turn, price updates, fades back
+      // Remake both: python tickets/research/scripts/wct_clip.py (records the live site)
+      tags: ["Business", "Pricing", "JavaScript"],
+      github: "",
+      demo: "https://windycityturnovers.com"
     },
     {
       title: "Company Research",
@@ -100,20 +122,23 @@ const SITE = {
       id: "capstone",
       title: "OnDean Capstone",
       description: "Five software companies compared on retention, quality and AI exposure. My call: Snowflake.",
-      thumbnail: "images/projects/ondean-capstone.webp", // the title slide, framed; the clip's first frame
+      thumbnail: "images/projects/ondean-capstone.webp?v=2", // the title slide, framed; the clip's first frame (bump ?v= when it changes)
       preview: "deck", // tablet widths show the whole framed slide (dark band above and below) instead of cropping its sides
-      video: "images/projects/ondean-capstone.mp4", // hover clip: title -> five companies -> retention -> AI exposure -> the call, then loops
+      video: "images/projects/ondean-capstone.mp4?v=2", // remake both: python tickets/research/scripts/capstone_clip.py (needs /preview running); hover clip: title -> five companies -> retention -> AI exposure -> the call, then loops
       tags: ["Equity research", "Valuation", "AI"],
       github: "",
       demo: "",
-      // Slide viewer: images/capstone/slide-01.webp ... slide-33.webp, plus the PDF download
-      deck: { folder: "images/capstone", count: 33, pdf: "images/capstone/ondean-capstone.pdf" }
+      // Slide viewer: images/capstone/slide-01.webp ... slide-29.webp, plus the PDF download
+      // Dec 2026 deck (time-lapse to the Dec 7, 2026 close), rendered from Jairo's PDF, not from the ondean-deck pptx (#101)
+      // v: bump when the slides change (same file names); the pdf carries the same ?v=
+      deck: { folder: "images/capstone", count: 29, v: 2, pdf: "images/capstone/ondean-capstone.pdf?v=2" }
     },
     {
       title: "3D Chicago Model",
       description: "An interactive city model from real GIS data: 40 neighborhoods, the lakefront, day to night.",
-      thumbnail: "images/projects/chicago-3d-dusk.webp",
-      video: "images/projects/chicago-3d-dusk.mp4", // optional: a short silent looping clip that plays when you hover over the card
+      thumbnail: "images/projects/chicago-3d-dusk.webp?v=3", // sunset over Grant Park from the live model; the clip's first frame (bump ?v= when it changes)
+      video: "images/projects/chicago-3d-dusk.mp4?v=3", // hover clip: pushes in while the sunset darkens to blue hour and the windows light up, fades back (seamless loop)
+      // Remake both: python tickets/research/scripts/c3d_clip.py (shoots the live model; #103)
       tags: ["Three.js", "JavaScript", "GIS data"],
       github: "", // no GitHub button on this card (the Live demo is the point)
       demo: "https://srtjairo.github.io/chicago-3d/"

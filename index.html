@@ -83,7 +83,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612020958" />
+  <link rel="stylesheet" href="css/style.css?v=202612090126" />
 </head>
 <body id="top"><!-- the logo links here: the very top of the page (the sticky menu bar can't be the target, it moves with you) -->
   <a class="skip-link" href="#main">Skip to content</a>
@@ -136,6 +136,8 @@
         <h2>Selected projects</h2>
       </div>
       <ul class="project-list" id="projectList"></ul>
+      <!-- The first 3 projects in js/data.js always show; this pill shows the rest (the menu's Projects link opens them all too) -->
+      <div class="projects-more"><button type="button" class="btn btn--ghost" id="projectsMore" aria-expanded="false" aria-controls="projectList" hidden>Load more</button></div>
     </section>
 
     <!-- TIMELINE (updates / blog) -->
@@ -161,7 +163,7 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=202612020958"></script>
-  <script src="js/main.js?v=202612020958"></script>
+  <script src="js/data.js?v=202612090126"></script>
+  <script src="js/main.js?v=202612090126"></script>
 </body>
 </html>
