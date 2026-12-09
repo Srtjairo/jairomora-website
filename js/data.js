@@ -54,6 +54,15 @@ const SITE = {
   // "Achievement", "Project", "Learning", "Life"
   posts: [
     {
+      date: "2026-12-09",
+      title: "Starting Windy City Turnovers",
+      tag: "Project",
+      summary: "My brother and I started an apartment-turnover business in Chicago, and I built its website.",
+      // Facts checked 2026-12-09 against windycityturnovers.com and the business's Progress Log (site live Dec 7; the Home Repair
+      // license and insurance are not issued yet). Don't add the LLC name, the crew's names, an address or any job/review claims (#104)
+      body: "I used to do apartment turnovers for a property management company: painting, patching, cleaning and small repairs to get units ready between tenants. Now my brother and I are doing it as our own business, Windy City Turnovers.\n\nI built windycityturnovers.com myself, including an instant estimator: pick the unit size and the work it needs, and it shows a rough price range you can send in for a firm quote. Property managers see a price before they ever pick up the phone.\n\nNext up: the city's Home Repair license and insurance, then calling property managers ahead of January move-outs."
+    },
+    {
       date: "2026-11-20",
       title: "All My Reps: from Chicago to all of America",
       tag: "Project",
@@ -84,6 +93,19 @@ const SITE = {
       tags: ["Civic data", "Maps", "JavaScript"],
       github: "",
       demo: "https://allmyreps.org"
+    },
+    {
+      title: "Windy City Turnovers",
+      description: "My apartment-turnover business in Chicago. I built the site and its instant price estimator.",
+      // Checked 2026-12-09 against windycityturnovers.com. Never claim license, insurance, jobs or reviews until they exist;
+      // never name the LLC, the crew or an address here (#104)
+      thumbnail: "images/projects/windy-city-turnovers.webp?v=1", // the home page hero; the clip's first frame (bump ?v= when it changes)
+      preview: "deck", // tablet widths show the whole frame instead of cropping the page's sides
+      video: "images/projects/windy-city-turnovers.mp4?v=1", // hover clip: home page -> Instant estimate -> whole unit -> 2 bedrooms -> Standard turn, price updates, fades back
+      // Remake both: python tickets/research/scripts/wct_clip.py (records the live site)
+      tags: ["Business", "Pricing", "JavaScript"],
+      github: "",
+      demo: "https://windycityturnovers.com"
     },
     {
       title: "Company Research",
