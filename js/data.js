@@ -100,14 +100,16 @@ const SITE = {
       id: "capstone",
       title: "OnDean Capstone",
       description: "Five software companies compared on retention, quality and AI exposure. My call: Snowflake.",
-      thumbnail: "images/projects/ondean-capstone.webp", // the title slide, framed; the clip's first frame
+      thumbnail: "images/projects/ondean-capstone.webp?v=2", // the title slide, framed; the clip's first frame (bump ?v= when it changes)
       preview: "deck", // tablet widths show the whole framed slide (dark band above and below) instead of cropping its sides
-      video: "images/projects/ondean-capstone.mp4", // hover clip: title -> five companies -> retention -> AI exposure -> the call, then loops
+      video: "images/projects/ondean-capstone.mp4?v=2", // remake both: python tickets/research/scripts/capstone_clip.py (needs /preview running); hover clip: title -> five companies -> retention -> AI exposure -> the call, then loops
       tags: ["Equity research", "Valuation", "AI"],
       github: "",
       demo: "",
-      // Slide viewer: images/capstone/slide-01.webp ... slide-33.webp, plus the PDF download
-      deck: { folder: "images/capstone", count: 33, pdf: "images/capstone/ondean-capstone.pdf" }
+      // Slide viewer: images/capstone/slide-01.webp ... slide-29.webp, plus the PDF download
+      // Dec 2026 deck (time-lapse to the Dec 7, 2026 close), rendered from Jairo's PDF, not from the ondean-deck pptx (#101)
+      // v: bump when the slides change (same file names); the pdf carries the same ?v=
+      deck: { folder: "images/capstone", count: 29, v: 2, pdf: "images/capstone/ondean-capstone.pdf?v=2" }
     },
     {
       title: "3D Chicago Model",

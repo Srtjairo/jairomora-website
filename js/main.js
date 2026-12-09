@@ -269,7 +269,8 @@
   /* ---------- Slide viewer (projects with a `deck`) ---------- */
   var deck = null; // { project, dialog, n, i, opener }
 
-  function deckSrc(d, n) { return d.folder + "/slide-" + (n < 10 ? "0" : "") + n + ".webp"; }
+  // d.v (optional): bump it when the slides are replaced under the same file names, so cached old slides aren't shown
+  function deckSrc(d, n) { return d.folder + "/slide-" + (n < 10 ? "0" : "") + n + ".webp" + (d.v ? "?v=" + d.v : ""); }
 
   function buildDeckDialog() {
     var dlg = document.createElement("dialog");
