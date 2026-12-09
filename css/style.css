@@ -403,7 +403,7 @@ a.card { display: block; color: inherit; text-decoration: none; }
 #showMore { margin: 8px 0 0 36px; } /* lines up with the timeline cards */
 .btn--ghost:hover { box-shadow: var(--shadow-ring-strong), 0 10px 20px -12px rgba(14, 23, 38, .25); }
 
-/* ============ Projects (top 3 as cards, the rest behind "Show all projects") ============ */
+/* ============ Projects (top 3 as cards, the rest behind "Load more") ============ */
 /* Desktop: three cards in one row, so the top 3 fill it. Laptop/tablet (up to 1099px): one per row, picture on the left. Phone: stacked. */
 .project-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .projects-more { display: flex; justify-content: center; margin-top: 32px; }
@@ -428,7 +428,7 @@ a.card { display: block; color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .project__video { display: none; } }
 .project__info { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .project__info h3 { font-size: 1.1rem; line-height: 1.3; }
-/* No line clamp: keep descriptions short in js/data.js (about 95 characters) so four cards fit one row */
+/* No line clamp: keep descriptions short in js/data.js (about 95 characters) so three cards fit one row */
 .project__info p { margin: 0; color: var(--text-muted); font-size: .9rem; line-height: 1.5; }
 .project__links .btn { padding: 8px 14px; font-size: .86rem; gap: 6px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }

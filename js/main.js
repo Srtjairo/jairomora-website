@@ -197,7 +197,7 @@
     });
   }
 
-  /* ---------- Projects (the first 3 show; "Show all projects" or the menu's Projects link shows the rest) ---------- */
+  /* ---------- Projects (the first 3 show; "Load more" or the menu's Projects link shows the rest) ---------- */
   var projects = S.projects || [];
   var PROJECTS_TOP = 3; // the first 3 in js/data.js are the top 3: reorder the list there to change them
   var projectsOpen = false;
@@ -230,15 +230,16 @@
     setProjectsOpen(projectsOpen);
   }
 
-  // open: show every card. focusFirst: after a click on the pill, move keyboard focus to the first card it revealed.
-  function setProjectsOpen(open, focusFirst) {
+  // open: show every card. focusFirst: the pill was pressed from the KEYBOARD, so move focus to the first revealed card
+  // (never on a mouse click: focusing a card starts its hover clip). animate: fade the revealed cards in (only after a press).
+  function setProjectsOpen(open, focusFirst, animate) {
     var extras = document.querySelectorAll("#projectList .project-extra");
     if (!extras.length) return;
     var was = projectsOpen;
     projectsOpen = open;
     Array.prototype.forEach.call(extras, function (li) {
       li.hidden = !open;
-      li.classList.toggle("is-revealed", open && !was); // fade in only when they appear, not on every render
+      li.classList.toggle("is-revealed", !!animate && open && !was);
     });
     var more = $("#projectsMore");
     more.setAttribute("aria-expanded", String(open));
@@ -251,11 +252,15 @@
 
   function bindProjects() {
     var more = $("#projectsMore");
-    more.addEventListener("click", function () {
+    more.addEventListener("click", function (e) {
       var open = !projectsOpen;
-      setProjectsOpen(open, open);
-      // Closing shortens the page under the pill: keep the pill on screen
-      if (!open) more.scrollIntoView({ block: "nearest" });
+      setProjectsOpen(open, open && e.detail === 0, true); // detail 0 = Enter/Space, not a mouse click
+      if (!open) {
+        // Closing shortens the page under the pill: keep the pill on screen. Drop #projects from the address
+        // so a reload shows the short list again.
+        if (location.hash === "#projects" && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+        more.scrollIntoView({ block: "nearest" });
+      }
     });
     // The menu's Projects link, and a link to jairomora.com/#projects, open the full list
     var navLink = document.querySelector('.nav__links a[href="#projects"]');

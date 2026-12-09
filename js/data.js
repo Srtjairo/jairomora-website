@@ -80,7 +80,7 @@ const SITE = {
     }
   ],
 
-  // Projects (all shown as cards). Keep each description to about 95 characters: four cards share one row on desktop.
+  // Projects: the first 3 show as cards, the rest behind "Load more" (reorder to change the top 3). Keep each description to about 95 characters: three cards share one row on desktop.
   projects: [
     {
       title: "All My Reps",
