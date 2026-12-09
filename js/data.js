@@ -114,8 +114,8 @@ const SITE = {
     {
       title: "3D Chicago Model",
       description: "An interactive city model from real GIS data: 40 neighborhoods, the lakefront, day to night.",
-      thumbnail: "images/projects/chicago-3d-dusk.webp?v=2", // dusk over Grant Park from the live model; the clip's first frame (bump ?v= when it changes)
-      video: "images/projects/chicago-3d-dusk.mp4?v=2", // hover clip: glides north along the skyline and back (seamless loop)
+      thumbnail: "images/projects/chicago-3d-dusk.webp?v=3", // sunset over Grant Park from the live model; the clip's first frame (bump ?v= when it changes)
+      video: "images/projects/chicago-3d-dusk.mp4?v=3", // hover clip: pushes in while the sunset darkens to blue hour and the windows light up, fades back (seamless loop)
       // Remake both: python tickets/research/scripts/c3d_clip.py (shoots the live model; #103)
       tags: ["Three.js", "JavaScript", "GIS data"],
       github: "", // no GitHub button on this card (the Live demo is the point)
